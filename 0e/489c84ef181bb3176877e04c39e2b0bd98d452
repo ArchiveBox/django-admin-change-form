@@ -1,0 +1,24 @@
+README.md
+  s_d71044dcd6ecd6::t_e352ea38ec9afb 62-71
+  s_d71044dcd6ecd6::t_8a3dc0c4c395c4 72-78
+  s_d71044dcd6ecd6::t_4cca4f60ca0eb4 60-61
+django_admin_change_form/__init__.py
+  s_d71044dcd6ecd6::t_c944abf546e764 10-16
+  s_d71044dcd6ecd6::t_e352ea38ec9afb 1-9,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e489c84ef181bb3176877e04c39e2b0bd98d452",
+  "prompts": {},
+  "sessions": {
+    "s_d71044dcd6ecd6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c914-4860-70e0-94b0-24e00c70df5f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
