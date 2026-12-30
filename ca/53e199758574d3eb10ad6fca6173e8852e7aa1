@@ -1,0 +1,55 @@
+django_admin_change_form/templates/django_admin_change_form/change_diagram.html
+  s_4d5480e7cb9b7a::t_66217ff22995bb 1-88
+tests/settings.py
+  s_4d5480e7cb9b7a::t_2cbe869722c67b 1-37
+  s_4d5480e7cb9b7a::t_27a14549343aa2 38
+django_admin_change_form/static/django_admin_change_form/change_form.css
+  s_4d5480e7cb9b7a::t_66217ff22995bb 1-351,354-549,551-588
+  s_4d5480e7cb9b7a::t_5f996346193a91 352-353,550
+README.md
+  s_4d5480e7cb9b7a::t_47b01f25cf63bb 1
+  s_4d5480e7cb9b7a::t_ed95ee6c956ddf 2-35
+django_admin_change_form/templates/django_admin_change_form/change_form.html
+  s_4d5480e7cb9b7a::t_66217ff22995bb 1-178
+tests/test_change_form.py
+  s_4d5480e7cb9b7a::t_2cbe869722c67b 1-5,7-15,17-22,25,30-32,34-47,54
+  s_4d5480e7cb9b7a::t_a944b737434919 6,16,23-24,26-29,33,48-53,55-68
+LICENSE
+  s_4d5480e7cb9b7a::t_47b01f25cf63bb 1-21
+tests/templates/site.html
+  s_4d5480e7cb9b7a::t_2cbe869722c67b 1-23
+django_admin_change_form/admin.py
+  s_4d5480e7cb9b7a::t_66217ff22995bb 1-7,9-13
+  s_4d5480e7cb9b7a::t_14b18977ef60c4 8
+django_admin_change_form/templates/django_admin_change_form/action_icon.html
+  s_4d5480e7cb9b7a::t_66217ff22995bb 1-26
+.gitignore
+  s_4d5480e7cb9b7a::t_47b01f25cf63bb 1-7
+.github/workflows/tests.yml
+  s_4d5480e7cb9b7a::t_47b01f25cf63bb 1-40
+tests/urls.py
+  s_4d5480e7cb9b7a::t_2cbe869722c67b 1-9,11-21
+  s_4d5480e7cb9b7a::t_8f5e6896dad60f 10
+django_admin_change_form/templates/django_admin_change_form/fieldset_icon.html
+  s_4d5480e7cb9b7a::t_66217ff22995bb 1-11
+pyproject.toml
+  s_4d5480e7cb9b7a::t_47b01f25cf63bb 1-31
+uv.lock
+  s_4d5480e7cb9b7a::t_c573092bfd7abb 1-255
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca53e199758574d3eb10ad6fca6173e8852e7aa1",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
