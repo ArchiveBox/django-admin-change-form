@@ -22,6 +22,11 @@ def test_change_form(live_server):
         expect(toolbar.get_by_role("button")).to_have_count(1)
         page.locator("#id_domain").fill("docs.python.org")
         page.locator("#id_name").fill("Python documentation")
+        if directory := os.getenv("SCREENSHOT_DIR"):
+            folder = Path(directory)
+            folder.mkdir(parents=True, exist_ok=True)
+            page.mouse.move(0, 0)
+            page.screenshot(path=folder / "add.png", full_page=True)
         toolbar.get_by_role("button", name="Save").click()
         page.locator("#result_list").get_by_role("link", name="docs.python.org").click()
         expect(page.locator("#id_name")).to_have_value("Python documentation")
@@ -33,9 +38,7 @@ def test_change_form(live_server):
         expect(page.locator("figure [aria-current]")).to_contain_text("Python docs")
         assert page.locator("figure .admin-node svg").count() == 3
         assert page.locator(".admin-section").count() == 2
-        if directory := os.getenv("SCREENSHOT_DIR"):
-            folder = Path(directory)
-            folder.mkdir(parents=True, exist_ok=True)
+        if directory:
             page.mouse.move(0, 0)
             page.screenshot(path=folder / "change_form.png", full_page=True)
         page.set_viewport_size({"width": 390, "height": 674})
