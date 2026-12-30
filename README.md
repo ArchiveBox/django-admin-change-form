@@ -4,15 +4,40 @@
 ![Django 6.0+](https://img.shields.io/badge/Django-6.0%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-306998?logo=python&logoColor=white)
 
-🗂️ Django calls the page where staff edit a saved record a **change form**. The standard form suits a short edit. When editors also need to check a record’s history or open the website it describes, this template puts those actions beside **Save** at the top of the page.
+🗂️ Group **Save**, **History**, **Delete** and custom actions in a toolbar above Django’s record editor, the **change form**. On long forms, staff can reach these controls without scrolling to the bottom.
 
 ![Editing the Python documentation site with links to the Sites list, live site and change history](docs/images/change_form.png)
 
-Install the package and add `"django_admin_change_form"` to `INSTALLED_APPS` in `settings.py`.
+1. **Install**
 
-```sh
-uv add git+https://github.com/ArchiveBox/django-admin-change-form.git
-```
+   ```sh
+   uv add git+https://github.com/ArchiveBox/django-admin-change-form.git
+   ```
+
+2. **`settings.py`**
+
+   ```python
+   INSTALLED_APPS += ["django_admin_change_form"]
+   ```
+
+3. **`admin.py` · existing `ModelAdmin` class**
+
+   ```python
+   change_form_template = "django_admin_change_form/change_form.html"
+   ```
+
+4. **`admin.py` · optional toolbar actions with `BaseModelAdmin`**
+
+   ```python
+   from django_admin_change_form.admin import BaseModelAdmin
+
+
+   class SiteAdmin(BaseModelAdmin):
+       def get_admin_toolbar_actions(self, request, obj):
+           if obj is None:
+               return []
+           return [{"label": "Visit site", "url": f"https://{obj.domain}/", "svg_icon": "external"}]
+   ```
 
 ```mermaid
 flowchart LR
@@ -21,32 +46,11 @@ flowchart LR
     C -->|Save| D["Django admin validation"]
 ```
 
-Django’s Sites app stores a domain and a display name for each website. In a project with `django.contrib.sites` enabled before your own app, put this in your app’s `admin.py`. `BaseModelAdmin` supplies the toolbar, and `fieldsets` groups related inputs under a heading.
-
-```python
-from django.contrib import admin
-from django.contrib.sites.models import Site
-from django_admin_change_form.admin import BaseModelAdmin
-
-admin.site.unregister(Site)
-
-
-@admin.register(Site)
-class SiteAdmin(BaseModelAdmin):
-    fieldsets = (("URLs", {"fields": ["domain"]}), ("Overview", {"fields": ["name"]}))
-
-    def get_admin_toolbar_actions(self, request, obj):
-        if not obj:
-            return []
-        return [{"label": "Visit site", "url": f"https://{obj.domain}/", "svg_icon": "external"}]
-```
-
-Open **Sites → Add site**. The new record has no saved domain yet, so the function returns an empty list and the toolbar shows only **Save**.
-
 ![Entering docs.python.org and a display name before the first save](docs/images/add.png)
 
-Save and reopen the site to see **Visit site**. To add the diagram, copy [site.html](tests/templates/site.html) into your template directory and set `change_form_template = "site.html"` on `SiteAdmin`. Its `change_diagram` block uses [SVG icons](django_admin_change_form/templates/django_admin_change_form/change_diagram.html) to link the record to the Sites list and its change history. On phones, the two groups of inputs stack vertically.
+- Named `fieldsets` sit side by side on wide screens and stack on phones.
+- The optional `change_diagram` block displays links to related records. [Template example](tests/templates/site.html) · [SVG icons](django_admin_change_form/templates/django_admin_change_form/change_diagram.html)
 
 <img src="docs/images/mobile.png" alt="The site toolbar and diagram above stacked domain and display name fields" width="390">
 
-For custom actions on individual records, see [django-object-actions on PyPI](https://pypi.org/project/django-object-actions/) and [GitHub](https://github.com/crccheck/django-object-actions). [Django’s Sites guide](https://docs.djangoproject.com/en/6.0/ref/contrib/sites/) explains the records in this example, and [ArchiveBox’s change form](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/archivebox_change_form.html) shows a larger toolbar and diagram.
+[Django sites](https://docs.djangoproject.com/en/6.0/ref/contrib/sites/) · [ArchiveBox change form](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/archivebox_change_form.html) · django-object-actions ([PyPI](https://pypi.org/project/django-object-actions/), [GitHub](https://github.com/crccheck/django-object-actions))
