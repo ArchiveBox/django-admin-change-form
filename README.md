@@ -54,3 +54,22 @@ flowchart LR
 <img src="docs/images/mobile.png" alt="The site toolbar and diagram above stacked domain and display name fields" width="390">
 
 [Django sites](https://docs.djangoproject.com/en/6.0/ref/contrib/sites/) · django-object-actions ([PyPI](https://pypi.org/project/django-object-actions/), [GitHub](https://github.com/crccheck/django-object-actions))
+
+## API Reference
+
+### `BaseModelAdmin`
+
+[`from django_admin_change_form.admin import BaseModelAdmin`](django_admin_change_form/admin.py#L19)
+
+Use this as the base for a model's Django admin to put actions above its add and edit forms.
+
+Django builds the toolbar each time it renders a form. Override [`BaseModelAdmin.get_admin_toolbar_actions`](#basemodeladminget_admin_toolbar_actions) to choose actions
+for the current user and record.
+
+#### `BaseModelAdmin.get_admin_toolbar_actions`
+
+Return a list of actions for this request. For a link, supply a dictionary with `label`, `url` and optionally `svg_icon`.
+
+Django passes the saved record as `obj` on edit and `None` on add. Return an empty list to omit custom actions.
+
+`get_admin_toolbar_actions(request, obj)`
