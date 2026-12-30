@@ -69,3 +69,18 @@ def test_view_only(db, client):
     assert client.post(url, {"domain": site.domain, "name": "Django"}).status_code == 403
     site.refresh_from_db()
     assert site.name == "Django documentation"
+
+
+def test_related_preview(admin_client, django_assert_num_queries):
+    from django_admin_change_form.admin import related_preview
+
+    for name in ("docs", "www", "mail", "devguide"):
+        Site.objects.create(domain=f"{name}.python.org", name=name)
+    sites = Site.objects.order_by("domain")
+    with django_assert_num_queries(1):
+        preview = related_preview(sites, {"domain__endswith": ".python.org"})
+    assert [site.name for site in preview["items"]] == ["devguide", "docs", "mail"]
+    assert preview["more"] is True
+    response = admin_client.get(preview["url"])
+    assert response.status_code == 200
+    assert response.context["cl"].result_count == 4

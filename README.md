@@ -53,4 +53,4 @@ flowchart LR
 
 <img src="docs/images/mobile.png" alt="The site toolbar and diagram above stacked domain and display name fields" width="390">
 
-[Django sites](https://docs.djangoproject.com/en/6.0/ref/contrib/sites/) · [ArchiveBox change form](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/archivebox_change_form.html) · django-object-actions ([PyPI](https://pypi.org/project/django-object-actions/), [GitHub](https://github.com/crccheck/django-object-actions))
+[Django sites](https://docs.djangoproject.com/en/6.0/ref/contrib/sites/) · django-object-actions ([PyPI](https://pypi.org/project/django-object-actions/), [GitHub](https://github.com/crccheck/django-object-actions))
