@@ -1,0 +1,23 @@
+{% extends "django_admin_change_form/change_form.html" %}
+
+{% block change_diagram %}
+{% if original %}
+  <figure class="admin-diagram" style="--steps: 2">
+    {% include "django_admin_change_form/change_diagram.html" %}
+    <a class="admin-node" href="{% url 'admin:sites_site_changelist' %}">
+      {% include "django_admin_change_form/change_diagram.html#drives" %}
+      <div><span>Database</span><strong>Sites</strong><small>{{ opts.db_table }}</small></div>
+    </a>
+    {% include "django_admin_change_form/change_diagram.html#connector" %}
+    <div class="admin-node" aria-current="page">
+      {% include "django_admin_change_form/change_diagram.html#globe_icon" %}
+      <div><span>Site</span><strong>{{ original.name }}</strong><small>{{ original.domain }}</small></div>
+    </div>
+    {% include "django_admin_change_form/change_diagram.html#connector" %}
+    <a class="admin-node" href="{% url 'admin:sites_site_history' original.pk %}">
+      {% include "django_admin_change_form/change_diagram.html#schedule_icon" %}
+      <div><span>Activity</span><strong>History</strong><small>{{ request.user }}</small></div>
+    </a>
+  </figure>
+{% endif %}
+{% endblock %}
