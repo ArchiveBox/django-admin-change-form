@@ -1,0 +1,33 @@
+django_admin_change_form/static/django_admin_change_form/change_form.css
+  s_cad17d8a303d4d::t_8675127900daac 35,53-56
+django_admin_change_form/templates/django_admin_change_form/action_icon.html
+  s_4d5480e7cb9b7a::t_029513ad8d32a9 9
+django_admin_change_form/templates/django_admin_change_form/change_form.html
+  s_4d5480e7cb9b7a::t_4f2f101b89ef05 46,71,73,75,77,83,173
+django_admin_change_form/templates/django_admin_change_form/fieldset_icon.html
+  s_4d5480e7cb9b7a::t_b9f88e29506e98 2-3,6-7,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e13d3f68cdb98e20a60c1abba2e77195219b019f",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    },
+    "s_cad17d8a303d4d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b8f0-2d54-7941-b96e-44ff959da85f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
