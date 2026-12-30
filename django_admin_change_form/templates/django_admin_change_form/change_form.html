@@ -43,7 +43,7 @@ Each action dict may set:
     <div class="admin-fields">
       {% for fieldset in adminform %}
         <div class="admin-section">
-          {% if fieldset.name and not fieldset.is_collapsible %}{% include "django_admin_change_form/fieldset_icon.html" with name=fieldset.name %}{% endif %}
+          {% if fieldset.name and not fieldset.is_collapsible %}{% block fieldset_icon %}{% include "django_admin_change_form/fieldset_icon.html" with name=fieldset.name %}{% endblock %}{% endif %}
           {% block fieldset %}{% include "admin/includes/fieldset.html" with heading_level=2 prefix="fieldset" id_prefix=0 id_suffix=forloop.counter0 %}{% endblock %}
           {% if forloop.first %}{% block after_first_fieldset %}{% endblock %}{% endif %}
         </div>
@@ -68,14 +68,19 @@ Each action dict may set:
 <div class="admin-toolbar" role="toolbar" aria-label="Actions">
     {% url opts|admin_urlname:'changelist' as list_url %}
     <div class="admin-toolbar-title">
+      {% block toolbar_heading %}
       {% if has_view_permission %}<a href="{% add_preserved_filters list_url %}">{{ opts.verbose_name_plural|capfirst }}</a><span aria-hidden="true">/</span>{% endif %}
+      {% block toolbar_icon %}{% endblock %}
       <h1>{% block toolbar_title %}{% if original %}{{ original.name|default:original|truncatechars:85 }}{% else %}{{ title }}{% endif %}{% endblock %}</h1>
+      {% endblock %}
     </div>
+  {% block toolbar_save %}
   {% if original and has_change_permission %}
     <button type="submit" form="{{ opts.model_name }}_form" name="_continue" class="admin-btn admin-btn-primary" title="{% translate 'Save changes' %}">{% include "django_admin_change_form/action_icon.html" with action="save" %}{% translate 'Save' %}</button>
   {% elif not original and has_add_permission %}
     <button type="submit" form="{{ opts.model_name }}_form" name="_save" class="admin-btn admin-btn-primary" title="{% translate 'Save' %}">{% include "django_admin_change_form/action_icon.html" with action="save" %}{% translate 'Save' %}</button>
   {% endif %}
+  {% endblock %}
   {% if original %}
     {% url opts|admin_urlname:'history' original.pk|admin_urlquote as history_url %}
     <a class="admin-btn" role="button" href="{{ history_url }}" title="{% translate 'View change history' %}">{% include "django_admin_change_form/action_icon.html" with action="history" %}<span class="admin-action-label">{% translate 'History' %}</span></a>
@@ -165,7 +170,7 @@ Each action dict may set:
     <a class="admin-btn admin-btn-danger" role="button" href="{{ delete_url }}" title="{% translate 'Delete this object' %}">{% include "django_admin_change_form/action_icon.html" with action="delete" %}<span class="admin-action-label">{% translate 'Delete' %}</span></a>
     {% endif %}
   {% endif %}
-
+  {% block toolbar_end %}{% endblock %}
 </div>
 {% block change_diagram %}{% endblock %}
 {% endif %}

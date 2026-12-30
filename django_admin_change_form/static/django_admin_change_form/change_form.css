@@ -32,7 +32,7 @@ body.change-form #content {
   .admin-toolbar .admin-toolbar-group,
   .admin-toolbar .admin-btn-form { display: contents; }
   .admin-toolbar .admin-toolbar-spacer { flex: 1 1 auto; }
-  .admin-toolbar .admin-btn {
+  :is(.admin-toolbar, .admin-settings-save-footer) .admin-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -50,10 +50,10 @@ body.change-form #content {
     white-space: nowrap;
     transition: background 0.12s, border-color 0.12s, color 0.12s;
   }
-  .admin-toolbar .admin-btn:hover { background: light-dark(#eef2f7, var(--base)); border-color: light-dark(#94a3b8, var(--muted)); text-decoration: none; }
-  .admin-toolbar .admin-btn:focus { outline: 2px solid light-dark(#2563eb, var(--blue)); outline-offset: 2px; }
-  .admin-toolbar .admin-btn-primary { background: #1d4ed8; border-color: light-dark(#1d4ed8, var(--blue)); color: #f8fafc; }
-  .admin-toolbar .admin-btn-primary:hover { background: #1e40af; border-color: #1e40af; color: #ffffff; }
+  :is(.admin-toolbar, .admin-settings-save-footer) .admin-btn:hover { background: light-dark(#eef2f7, var(--base)); border-color: light-dark(#94a3b8, var(--muted)); text-decoration: none; }
+  :is(.admin-toolbar, .admin-settings-save-footer) .admin-btn:focus { outline: 2px solid light-dark(#2563eb, var(--blue)); outline-offset: 2px; }
+  :is(.admin-toolbar, .admin-settings-save-footer) .admin-btn-primary { background: #1d4ed8; border-color: light-dark(#1d4ed8, var(--blue)); color: #f8fafc; }
+  :is(.admin-toolbar, .admin-settings-save-footer) .admin-btn-primary:hover { background: #1e40af; border-color: #1e40af; color: #ffffff; }
   .admin-toolbar .admin-btn-accent { background: light-dark(#eff6ff, var(--selected)); border-color: light-dark(#bfdbfe, var(--line)); color: light-dark(#1d4ed8, var(--blue)); }
   .admin-toolbar .admin-btn-accent:hover { background: light-dark(#dbeafe, var(--selected)); border-color: light-dark(#93c5fd, var(--line)); }
   .admin-toolbar .admin-btn-success { background: light-dark(#ecfdf5, #203e34); border-color: light-dark(#a7f3d0, var(--line)); color: light-dark(#065f46, #81d7aa); }
