@@ -4,14 +4,22 @@
 ![Django 6.0+](https://img.shields.io/badge/Django-6.0%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-306998?logo=python&logoColor=white)
 
-🗂️ Group **Save**, **History**, **Delete** and custom actions in a toolbar above Django’s record editor, the **change form**. On long forms, staff can reach these controls without scrolling to the bottom.
+🗂️ **Give Django’s record editor a layout that shows how the record fits into your app.** Put related fields in panels, link to other records in a diagram and keep common actions above the form.
 
-![Editing the Python documentation site with links to the Sites list, live site and change history](docs/images/change_form.png)
+![Editing the Python documentation site with links to the Sites list, live site and change history](https://raw.githubusercontent.com/ArchiveBox/django-admin-change-form/main/docs/images/change_form.png)
+
+| Feature | What the library provides | What you choose |
+|---|---|---|
+| **Field panels** | Two columns on wide screens, stacked panels on phones | Group fields with Django’s `fieldsets` |
+| **Icons** | Illustrated diagram symbols and matching icons for panel titles such as **URLs** and **Overview** | Use the built-in icons or override `fieldset_icon` |
+| **Relationship diagram** | Arrows, linked records and a highlight for the current record | Pick the labels and destinations in `change_diagram` |
+| **Related records** | Up to three matches and a link to the filtered admin list | Pass a queryset and filters to `related_preview()` |
+| **Toolbar** | Save, History and Delete, with Django’s permissions | Add links, submit buttons or dropdown menus per record |
 
 1. **Install**
 
    ```sh
-   uv add git+https://github.com/ArchiveBox/django-admin-change-form.git
+   uv add django-admin-change-form
    ```
 
 2. **`settings.py`**
@@ -20,19 +28,28 @@
    INSTALLED_APPS += ["django_admin_change_form"]
    ```
 
-3. **`admin.py` · existing `ModelAdmin` class**
+3. **Panels and toolbar** · `admin.py` · inside a `ModelAdmin` for Django’s `Site` model
 
    ```python
    change_form_template = "django_admin_change_form/change_form.html"
+   fieldsets = (
+       ("URLs", {"fields": ["domain"]}),
+       ("Overview", {"fields": ["name"]}),
+   )
    ```
 
-4. **`admin.py` · optional toolbar actions with `BaseModelAdmin`**
+4. **Diagram and custom actions** · [`admin.py`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/tests/urls.py) + [`templates/site.html`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/tests/templates/site.html)
+
+   Copy the linked template to `templates/site.html`. It extends the library’s form and fills `change_diagram` with the Sites list, the current site and its history.
 
    ```python
    from django_admin_change_form.admin import BaseModelAdmin
 
 
    class SiteAdmin(BaseModelAdmin):
+       change_form_template = "site.html"
+       fieldsets = (("URLs", {"fields": ["domain"]}), ("Overview", {"fields": ["name"]}))
+
        def get_admin_toolbar_actions(self, request, obj):
            if obj is None:
                return []
@@ -46,14 +63,13 @@ flowchart LR
     C -->|Save| D["Django admin validation"]
 ```
 
-![Entering docs.python.org and a display name before the first save](docs/images/add.png)
+![Entering docs.python.org and a display name before the first save](https://raw.githubusercontent.com/ArchiveBox/django-admin-change-form/main/docs/images/add.png)
 
-- Named `fieldsets` sit side by side on wide screens and stack on phones.
-- The optional `change_diagram` block displays links to related records. [Template example](tests/templates/site.html) · [SVG icons](django_admin_change_form/templates/django_admin_change_form/change_diagram.html)
+[Panel icons](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/templates/django_admin_change_form/fieldset_icon.html) · [Diagram icons and connectors](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/templates/django_admin_change_form/change_diagram.html)
 
-<img src="docs/images/mobile.png" alt="The site toolbar and diagram above stacked domain and display name fields" width="390">
+<img src="https://raw.githubusercontent.com/ArchiveBox/django-admin-change-form/main/docs/images/mobile.png" alt="The site toolbar and diagram above stacked domain and display name fields" width="390">
 
-[Django sites](https://docs.djangoproject.com/en/6.0/ref/contrib/sites/) · django-object-actions ([PyPI](https://pypi.org/project/django-object-actions/), [GitHub](https://github.com/crccheck/django-object-actions))
+[Django sites](https://docs.djangoproject.com/en/6.0/ref/contrib/sites/) · [ArchiveBox form](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/archivebox_change_form.html) · [ArchiveBox diagrams](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/templates/admin/change_diagram.html) · django-object-actions ([PyPI](https://pypi.org/project/django-object-actions/), [GitHub](https://github.com/crccheck/django-object-actions))
 
 ## API Reference
 
@@ -61,33 +77,47 @@ flowchart LR
 
 ### `change_form_template`
 
-Set this attribute on a `ModelAdmin` to [`django_admin_change_form/change_form.html`](django_admin_change_form/templates/django_admin_change_form/change_form.html)
+Set this attribute on a `ModelAdmin` to [`django_admin_change_form/change_form.html`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/templates/django_admin_change_form/change_form.html)
 or to a template that extends it. Django supplies the form and current record on each request.
 After an invalid submission, the form displays the submitted values and errors.
 
-- `toolbar_extras` adds controls to the toolbar.
+- `toolbar_heading`, `toolbar_icon` and `toolbar_title` customize the record heading.
+- `toolbar_extras` and `toolbar_end` add controls before or after the built-in actions.
+- `fieldset_icon` selects the icon beside each panel heading.
 - `change_diagram` shows relationships above the fields.
 - `after_first_fieldset` inserts content once. `after_fieldset` repeats it after every group.
 
 ### `change_diagram.html`
 
-Include [the SVG definitions](django_admin_change_form/templates/django_admin_change_form/change_diagram.html)
+Include [the SVG definitions](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/templates/django_admin_change_form/change_diagram.html)
 once in `change_diagram`. Include individual drawings such as `change_diagram.html#drives` and
 `change_diagram.html#connector` where they belong. The surrounding template supplies the links and labels
-for the record being edited. [See a complete diagram](tests/templates/site.html).
+for the record being edited. [See a complete diagram](https://github.com/ArchiveBox/django-admin-change-form/blob/main/tests/templates/site.html).
 
 ### `BaseModelAdmin`
 
-[`from django_admin_change_form.admin import BaseModelAdmin`](django_admin_change_form/admin.py#L19)
+[`from django_admin_change_form.admin import BaseModelAdmin`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L19)
 
-Use this as the base for a model's Django admin to put actions above its add and edit forms.
+`BaseModelAdmin` selects the panel layout and toolbar automatically. Override `change_form_template` to extend the layout with a diagram. For links that filter across relationships, list the permitted field paths in `diagram_lookups` on the destination admin.
+
+[`related_preview(queryset, filters)`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L5) returns `items`, `more` and `url`. Pass records the current user can view. The preview and the link to the full list use the same filters.
+
+```python
+from django_admin_change_form.admin import related_preview
+
+preview = related_preview(orders.order_by("-created_at"), {"customer_id": customer.pk})
+```
 
 Django builds the toolbar each time it renders a form. Override [`BaseModelAdmin.get_admin_toolbar_actions`](#basemodeladminget_admin_toolbar_actions) to choose actions
 for the current user and record.
 
 #### `BaseModelAdmin.get_admin_toolbar_actions`
 
-Return a list of actions for this request. For a link, supply a dictionary with `label`, `url` and optionally `svg_icon`.
+Return one dictionary per action. Use `label` for the button text and optionally `svg_icon` for its icon.
+
+- `url` opens a link.
+- `submit_name` submits the edit form with a named button.
+- `dropdown=True` displays `items` that post to `post_url`. An item can request confirmation with `confirm`.
 
 Django passes the saved record as `obj` on edit and `None` on add. Return an empty list to omit custom actions.
 
