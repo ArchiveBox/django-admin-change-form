@@ -4,17 +4,16 @@
 ![Django 6.0+](https://img.shields.io/badge/Django-6.0%2B-0C4B33?logo=django&logoColor=white)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-306998?logo=python&logoColor=white)
 
-🗂️ **Give Django’s record editor a layout that shows how the record fits into your app.** Put related fields in panels, link to other records in a diagram and keep common actions above the form.
+🗂️ **Organize Django admin forms with field panels, relationship diagrams and a toolbar for common actions.**
 
 ![Editing the Python documentation site with links to the Sites list, live site and change history](https://raw.githubusercontent.com/ArchiveBox/django-admin-change-form/main/docs/images/change_form.png)
 
-| Feature | What the library provides | What you choose |
-|---|---|---|
-| **Field panels** | Two columns on wide screens, stacked panels on phones | Group fields with Django’s `fieldsets` |
-| **Icons** | Illustrated diagram symbols and matching icons for panel titles such as **URLs** and **Overview** | Use the built-in icons or override `fieldset_icon` |
-| **Relationship diagram** | Arrows, linked records and a highlight for the current record | Pick the labels and destinations in `change_diagram` |
-| **Related records** | Up to three matches and a link to the filtered admin list | Pass a queryset and filters to `related_preview()` |
-| **Toolbar** | Save, History and Delete, with Django’s permissions | Add links, submit buttons or dropdown menus per record |
+| While editing a record | What appears on the form |
+|---|---|
+| Find a field | Labeled panels with icons and a responsive layout |
+| Follow a relationship | A diagram with arrows, links and a highlight on the current record |
+| Check related records | A preview and a link to the full filtered list |
+| Take action | A toolbar with Save, History, Delete and custom actions |
 
 1. **Install**
 
@@ -40,7 +39,7 @@
 
 4. **Diagram and custom actions** · [`admin.py`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/tests/urls.py) + [`templates/site.html`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/tests/templates/site.html)
 
-   Copy the linked template to `templates/site.html`. It extends the library’s form and fills `change_diagram` with the Sites list, the current site and its history.
+   `templates/site.html` · Extend the form and use [the diagram](#change_diagramhtml) to link the current site to the list of sites and its change history.
 
    ```python
    from django_admin_change_form.admin import BaseModelAdmin
@@ -58,9 +57,8 @@
 
 ```mermaid
 flowchart LR
-    A["Saved object"] --> B["Diagram and toolbar"]
-    A --> C["Editable fieldsets"]
-    C -->|Save| D["Django admin validation"]
+    A["Sites"] --> B["Python docs"] --> C["Change history"]
+    B --> D["Visit site"]
 ```
 
 ![Entering docs.python.org and a display name before the first save](https://raw.githubusercontent.com/ArchiveBox/django-admin-change-form/main/docs/images/add.png)
