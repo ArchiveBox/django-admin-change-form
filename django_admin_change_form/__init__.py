@@ -4,7 +4,9 @@ Set this attribute on a `ModelAdmin` to [`django_admin_change_form/change_form.h
 or to a template that extends it. Django supplies the form and current record on each request.
 After an invalid submission, the form displays the submitted values and errors.
 
-- `toolbar_extras` adds controls to the toolbar.
+- `toolbar_heading`, `toolbar_icon` and `toolbar_title` customize the record heading.
+- `toolbar_extras` and `toolbar_end` add controls before or after the built-in actions.
+- `fieldset_icon` selects the icon beside each panel heading.
 - `change_diagram` shows relationships above the fields.
 - `after_first_fieldset` inserts content once. `after_fieldset` repeats it after every group.
 

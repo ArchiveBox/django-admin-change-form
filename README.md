@@ -71,7 +71,7 @@ flowchart LR
 
 ## API Reference
 
-[`change_form_template`](#change_form_template) · [`change_diagram.html`](#change_diagramhtml) · [`BaseModelAdmin`](#basemodeladmin)
+[`change_form_template`](#change_form_template) · [`change_diagram.html`](#change_diagramhtml) · [`related_preview`](#related_preview) · [`BaseModelAdmin`](#basemodeladmin)
 
 ### `change_form_template`
 
@@ -92,13 +92,26 @@ once in `change_diagram`. Include individual drawings such as `change_diagram.ht
 `change_diagram.html#connector` where they belong. The surrounding template supplies the links and labels
 for the record being edited. [See a complete diagram](https://github.com/ArchiveBox/django-admin-change-form/blob/main/tests/templates/site.html).
 
+### `related_preview`
+
+[`from django_admin_change_form.admin import related_preview`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L5)
+
+Return up to three related records in `items`, a `more` flag and the admin list `url`.
+
+Pass a dictionary of Django field lookups as `filters` to apply the same criteria to the preview and the link.
+Fetch one extra row to detect more results without counting a large history.
+
+`related_preview(queryset, filters)`
+
 ### `BaseModelAdmin`
 
-[`from django_admin_change_form.admin import BaseModelAdmin`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L19)
+[`from django_admin_change_form.admin import BaseModelAdmin`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L20)
 
-`BaseModelAdmin` selects the panel layout and toolbar automatically. Override `change_form_template` to extend the layout with a diagram. For links that filter across relationships, list the permitted field paths in `diagram_lookups` on the destination admin.
+`BaseModelAdmin` selects the panel layout and toolbar automatically. Override `change_form_template` to
+extend the layout with a diagram. For links that filter across relationships, list the permitted field paths
+in `diagram_lookups` on the destination admin.
 
-[`related_preview(queryset, filters)`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L5) returns `items`, `more` and `url`. Pass records the current user can view. The preview and the link to the full list use the same filters.
+[`related_preview(queryset, filters)`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py) returns `items`, `more` and `url`. Pass records the current user can view. The preview and the link to the full list use the same filters.
 
 ```python
 from django_admin_change_form.admin import related_preview
@@ -106,7 +119,8 @@ from django_admin_change_form.admin import related_preview
 preview = related_preview(orders.order_by("-created_at"), {"customer_id": customer.pk})
 ```
 
-Django builds the toolbar each time it renders a form. Override [`BaseModelAdmin.get_admin_toolbar_actions`](#basemodeladminget_admin_toolbar_actions) to choose actions
+Django builds the toolbar each time it renders a form. Override [`BaseModelAdmin.get_admin_toolbar_actions`](#basemodeladminget_admin_toolbar_actions) to
+choose actions
 for the current user and record.
 
 #### `BaseModelAdmin.get_admin_toolbar_actions`
