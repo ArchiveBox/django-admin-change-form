@@ -96,7 +96,7 @@ for the record being edited. [See a complete diagram](https://github.com/Archive
 
 [`from django_admin_change_form.admin import related_preview`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L5)
 
-```text
+```python
 def related_preview(queryset, filters): ...
 ```
 
@@ -109,13 +109,13 @@ Fetch one extra row to detect more results without counting a large history.
 
 [`from django_admin_change_form.admin import BaseModelAdmin`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L20)
 
-```text
+```python
 class BaseModelAdmin(admin.ModelAdmin):
     def lookup_allowed(self, lookup, value, request=None): ...
+
     def get_admin_toolbar_actions(self, request, obj): ...
-    def render_change_form(
-        self, request, context, add=False, change=False, form_url='', obj=None,
-    ): ...
+
+    def render_change_form(self, request, context, add=False, change=False, form_url="", obj=None): ...
 ```
 
 `BaseModelAdmin` selects the panel layout and toolbar automatically. Override `change_form_template` to
@@ -135,6 +135,10 @@ choose actions
 for the current user and record.
 
 #### `BaseModelAdmin.get_admin_toolbar_actions`
+
+```python
+def get_admin_toolbar_actions(self, request, obj): ...
+```
 
 Return one dictionary per action. Use `label` for the button text and optionally `svg_icon` for its icon.
 
