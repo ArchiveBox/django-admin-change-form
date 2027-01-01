@@ -96,16 +96,27 @@ for the record being edited. [See a complete diagram](https://github.com/Archive
 
 [`from django_admin_change_form.admin import related_preview`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L5)
 
+```text
+def related_preview(queryset, filters): ...
+```
+
 Return up to three related records in `items`, a `more` flag and the admin list `url`.
 
 Pass a dictionary of Django field lookups as `filters` to apply the same criteria to the preview and the link.
 Fetch one extra row to detect more results without counting a large history.
 
-`related_preview(queryset, filters)`
-
 ### `BaseModelAdmin`
 
 [`from django_admin_change_form.admin import BaseModelAdmin`](https://github.com/ArchiveBox/django-admin-change-form/blob/main/django_admin_change_form/admin.py#L20)
+
+```text
+class BaseModelAdmin(admin.ModelAdmin):
+    def lookup_allowed(self, lookup, value, request=None): ...
+    def get_admin_toolbar_actions(self, request, obj): ...
+    def render_change_form(
+        self, request, context, add=False, change=False, form_url='', obj=None,
+    ): ...
+```
 
 `BaseModelAdmin` selects the panel layout and toolbar automatically. Override `change_form_template` to
 extend the layout with a diagram. For links that filter across relationships, list the permitted field paths
@@ -132,5 +143,3 @@ Return one dictionary per action. Use `label` for the button text and optionally
 - `dropdown=True` displays `items` that post to `post_url`. An item can request confirmation with `confirm`.
 
 Django passes the saved record as `obj` on edit and `None` on add. Return an empty list to omit custom actions.
-
-`get_admin_toolbar_actions(request, obj)`
