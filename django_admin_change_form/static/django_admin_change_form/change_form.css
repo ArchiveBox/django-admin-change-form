@@ -130,6 +130,27 @@ body.change-form #content:has(.admin-fields) {
     box-shadow: none;
 }
 #content .admin-toolbar:has(.admin-toolbar-title) { position: sticky; }
+/* A second Save below the fields lets a clean toolbar scroll away. Once
+   edited, keep Save reachable and focused controls below the wrapped row. */
+#content:has(.admin-settings-save-footer) .admin-toolbar:not(.is-dirty) { position: static; }
+html:has(.admin-toolbar.is-dirty) { scroll-padding-top: var(--toolbar-height); }
+.admin-settings-save-footer {
+  display: flex;
+  flex: 1 0 100%;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  margin-top: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .admin-settings-save-footer .admin-btn { min-height: 40px; }
+}
+#content .admin-settings-save-footer .admin-btn.admin-btn-primary {
+    background: linear-gradient(#a2395d, #812341);
+    border-color: #781b3c;
+    color: white;
+}
 .admin-toolbar-title {
     display: flex;
     align-items: center;
