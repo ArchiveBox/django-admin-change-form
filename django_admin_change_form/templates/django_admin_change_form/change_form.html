@@ -52,9 +52,18 @@ Each action dict may set:
     </div>
 {% endblock %}
 
+{% partialdef save %}
+  {% if original and has_change_permission or not original and has_add_permission %}
+    <button type="submit" form="{{ opts.model_name }}_form" name="{% if original %}_continue{% else %}_save{% endif %}"
+            class="admin-btn admin-btn-primary{% if save_class %} {{ save_class }}{% endif %}"
+            title="{% if original %}{% translate 'Save changes' %}{% else %}{% translate 'Save' %}{% endif %}"{% if defer_save %} data-settings-submit disabled{% endif %}>{% include "django_admin_change_form/action_icon.html" with action="save" %}{% translate 'Save' %}</button>
+  {% endif %}
+{% endpartialdef %}
+
 {% block extrastyle %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'django_admin_change_form/change_form.css' %}">
+  <script defer src="{% static 'django_admin_change_form/change_form.js' %}"></script>
 {% endblock %}
 
 {# The toolbar replaces the standard title and object tools outside popups. #}
@@ -74,13 +83,7 @@ Each action dict may set:
       <h1>{% block toolbar_title %}{% if original %}{{ original.name|default:original|truncatechars:85 }}{% else %}{{ title }}{% endif %}{% endblock %}</h1>
       {% endblock %}
     </div>
-  {% block toolbar_save %}
-  {% if original and has_change_permission %}
-    <button type="submit" form="{{ opts.model_name }}_form" name="_continue" class="admin-btn admin-btn-primary" title="{% translate 'Save changes' %}">{% include "django_admin_change_form/action_icon.html" with action="save" %}{% translate 'Save' %}</button>
-  {% elif not original and has_add_permission %}
-    <button type="submit" form="{{ opts.model_name }}_form" name="_save" class="admin-btn admin-btn-primary" title="{% translate 'Save' %}">{% include "django_admin_change_form/action_icon.html" with action="save" %}{% translate 'Save' %}</button>
-  {% endif %}
-  {% endblock %}
+  {% block toolbar_save %}{% partial save %}{% endblock %}
   {% if original %}
     {% url opts|admin_urlname:'history' original.pk|admin_urlquote as history_url %}
     <a class="admin-btn" role="button" href="{{ history_url }}" title="{% translate 'View change history' %}">{% include "django_admin_change_form/action_icon.html" with action="history" %}<span class="admin-action-label">{% translate 'History' %}</span></a>
