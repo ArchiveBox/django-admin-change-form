@@ -4,9 +4,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const toolbar = document.querySelector('.admin-toolbar');
     const form = toolbar?.querySelector('button[type=submit][name="_continue"], button[type=submit][name="_save"]')?.form;
     if (!form) return;
-    const value = input => input.multiple ? JSON.stringify([...input.selectedOptions].map(option => option.value)) : input.type === 'checkbox' || input.type === 'radio' ? input.checked : input.value;
-    const fields = [...form.elements].filter(input => input.name && !input.disabled);
-    const original = new Map(fields.map(input => [input, value(input)]));
+    // Compare what the browser would submit, including controls enabled,
+    // replaced or added by widgets after the page loaded. Empty file inputs
+    // produce a fresh File on each read, so ignore its synthetic timestamp.
+    const values = () => JSON.stringify(Array.from(new FormData(form), ([key, value]) => [
+        key, value instanceof File ? [value.name, value.size, value.name && value.lastModified] : value
+    ]));
+    const original = values();
     const rejected = toolbar.classList.contains('is-dirty') || Boolean(form.querySelector('.errornote'));
     let frame;
     function updateToolbar() {
@@ -14,7 +18,7 @@ window.addEventListener('DOMContentLoaded', () => {
         // inputs. Compare the final values once, including edits undone.
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-            toolbar.classList.toggle('is-dirty', rejected || fields.some(input => value(input) !== original.get(input)));
+            toolbar.classList.toggle('is-dirty', rejected || values() !== original);
         });
     }
     form.addEventListener('input', updateToolbar);

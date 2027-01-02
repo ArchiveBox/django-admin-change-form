@@ -147,6 +147,7 @@ html:has(.admin-toolbar.is-dirty) { scroll-padding-top: var(--toolbar-height); }
   .admin-settings-save-footer .admin-btn { min-height: 40px; }
 }
 #content .admin-settings-save-footer .admin-btn.admin-btn-primary {
+    &:hover { background: #771d3c; }
     background: linear-gradient(#a2395d, #812341);
     border-color: #781b3c;
     color: white;
